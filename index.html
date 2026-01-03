@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Riya 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: bo;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+
+    margin-top: 200px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("bg.jpg.jpeg");
+    background-size: 10% ;
+    animation:  10s infinite alternate;
+}
+
+@keyframes zoom {
+    from { background-size: 100%; }
+    to { background-size: 115%; }
+}
+
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    font-size: 3.5rem;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px #ffeb3b; }
+}
+
+p {
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    animation: float 6s infinite ease-in;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: white;
+    top: 80px;
+    left: 50%;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Music Button */
+#musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff4081;
+    border: none;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    color: white;
+}
+
+/* Canvas */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Cute Birthday Song -->
+<audio id="birthdaySong" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f6aaf04a4.mp3" type="audio/mp3">
+</audio>
+
+<button id="musicBtn">🎧</button>
+
+<canvas id="confetti"></canvas>
+
+<div>
+    <h1>🎉 Happy Birthday Riya 🎉</h1>
+     <p style="color:rgb(235, 128, 164);">✨You are my cutest best friend ✨</p>
+     <p style="color:rgb(235, 128, 164);">🌸You are my precious bestieee 🌸</p>
+     <p style="color:rgb(235, 128, 164);">May your day be filled with smiles & love 💖</p>
+    <P style="color:rgb(235, 128, 164);">I want to keep you forever in my heart you are my best friend 💖 </P>
+
+</div>
+
+<script>
+/* Music Control */
+const song = document.getElementById("birthdaySong");
+const btn = document.getElementById("musicBtn");
+let playing = false;
+
+btn.onclick = () => {
+    if (!playing) {
+        song.play();
+        song.volume = 0.50;
+        btn.innerHTML = "🔊";
+        playing = true;
+    } else {
+        song.pause();
+        btn.innerHTML = "🎧";
+        playing = false;
+    }
+};
+
+/* Balloons */
+const colors = ['#ff4d4d', '#4dff4d', '#4d4dff', '#ffff4d', '#ff4dff'];
+
+for (let i = 0; i < 15; i++) {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(balloon);
+}
+
+/* Confetti */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 150,
+        color: colors[Math.floor(Math.random() * colors.length)]
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+    updateConfetti();
+}
+
+function updateConfetti() {
+    confetti.forEach(c => {
+        c.y += Math.cos(c.d) + 1;
+        c.x += Math.sin(c.d);
+        if (c.y > canvas.height) {
+            c.y = 0;
+            c.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+setInterval(drawConfetti, 20);
+</script>
+
+</body>
+</html>
